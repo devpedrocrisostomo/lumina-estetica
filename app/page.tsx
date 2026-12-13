@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { Fraunces } from 'next/font/google';
 import { DemoBar, DemoFoot } from '@/components/DemoBar';
-import { Chat } from '@/components/Icons';
-import { exemplo, waDemo } from '@/lib/exemplos';
+
+import { exemplo, COMPRAR_PAGINA } from '@/lib/exemplos';
 import './style.css';
 
 const serif = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--f-lum', display: 'swap' });
 const ex = exemplo('estetica');
-const wa = waDemo(ex.nicheMsg);
 
 export const metadata: Metadata = {
   title: 'Exemplo: página de vendas para clínica de estética | PC Pages',
@@ -42,7 +41,7 @@ export default function Lumina() {
 
     <header className="lum-top"><div className="lum-wrap lum-top-in">
       <span className="lum-logo">Lúmina<i>estética facial</i></span>
-      <a className="lum-link" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-estetica-topo">Agendar avaliação</a>
+      <a className="lum-link" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-estetica-topo">Agendar avaliação</a>
     </div></header>
 
     <main>
@@ -51,7 +50,7 @@ export default function Lumina() {
           <p className="lum-over">Meireles · Fortaleza</p>
           <h1>Pele bonita <em>sem filtro</em>, com um plano feito para você.</h1>
           <p className="lum-lead">Tratamentos faciais para acne, manchas e textura, com avaliação antes de qualquer procedimento e acompanhamento a cada sessão.</p>
-          <a className="lum-btn" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-estetica-hero"><Chat size={20} /> Quero avaliar minha pele</a>
+          <a className="lum-btn" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-estetica-hero">Quero avaliar minha pele</a>
           <p className="lum-small">Resposta no WhatsApp em até 1 hora, de segunda a sábado.</p>
         </div>
         <div className="lum-art" aria-hidden="true">
@@ -106,12 +105,11 @@ export default function Lumina() {
 
       <section className="lum-final"><div className="lum-wrap">
         <h2>Sua pele merece <em>um plano</em>, não um palpite.</h2>
-        <a className="lum-btn" href={wa} target="_blank" rel="noopener noreferrer" data-track="whatsapp-exemplo-estetica-final"><Chat size={20} /> Agendar avaliação no WhatsApp</a>
+        <a className="lum-btn" href={COMPRAR_PAGINA} target="_blank" rel="noopener noreferrer" data-track="checkout-exemplo-estetica-final">Agendar avaliação</a>
         <p className="lum-small">Rua ilustrativa, 123 · Meireles · Fortaleza · Seg a sex 9h às 19h, sáb 9h às 14h</p>
       </div></section>
     </main>
 
     <DemoFoot ex={ex} />
-    <a className="lum-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label="Agendar no WhatsApp" data-track="whatsapp-exemplo-estetica-flutuante"><Chat size={28} /></a>
   </div>;
 }
